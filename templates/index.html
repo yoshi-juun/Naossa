@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英語発話時間計測 - 開始</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="page-actions">
+            <a href="{{ url_for('register') }}" class="button-secondary button-inline">＜ セット選択へ戻る</a>
+        </div>
+        <h1>問題セット: {{ stimulus_set.name }}</h1>
+        {% if stimulus_set.description %}
+            <p>{{ stimulus_set.description }}</p>
+        {% endif %}
+        <p>このセットには {{ item_count }} 問が含まれています。実験者名を入力して開始してください。</p>
+        <form action="{{ url_for('start_experiment') }}" method="post" class="start-form">
+            <input type="hidden" name="stimulus_set_id" value="{{ stimulus_set.id }}">
+            <input type="text" id="name" name="name" placeholder="例: John Doe" required autofocus>
+            <button type="submit">実験を開始</button>
+        </form>
+    </div>
+</body>
+</html>

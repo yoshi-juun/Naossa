@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>問題セット選択</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header-admin">
+            <a href="{{ url_for('menu') }}" class="button-small">＜ メインメニュー</a>
+        </div>
+        <h1>使用する問題セットを選択してください</h1>
+        <p>管理者が作成した問題セットを選び、次の画面で実験者の名前を入力します。</p>
+
+        <div class="stimulus-set-grid">
+            {% for stimulus_set in stimulus_sets %}
+                <div class="stimulus-set-option">
+                    <div>
+                        <h2>{{ stimulus_set.name }}</h2>
+                        <p class="stimulus-set-option__desc">{{ stimulus_set.description or '説明なし' }}</p>
+                        <p class="stimulus-set-option__meta">{{ stimulus_set.item_count }}問 / {{ stimulus_set.created_at.split('T')[0] }}</p>
+                    </div>
+                    <a href="{{ url_for('register_for_set', set_id=stimulus_set.id) }}" class="button-menu button-menu--small">
+                        このセットで開始
+                    </a>
+                </div>
+            {% else %}
+                <p>利用可能な問題セットがありません。管理者に作成を依頼してください。</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

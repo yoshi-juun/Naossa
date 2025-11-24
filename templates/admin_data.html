@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英語発話時間計測 - データ一覧</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header-admin">
+            <a href="{{ url_for('admin_dashboard') }}" class="button-small">＜ 管理者メニュー</a>
+            <a href="{{ url_for('download_all_csv') }}" class="button-csv">全データCSV</a>
+        </div>
+        <h1>データ一覧</h1>
+        
+        {% for participant_id, data in results.items() %}
+        <div class="participant-section">
+            <div class="participant-header">
+                <div>
+                    <h2>被験者: {{ data.name }}</h2>
+                    <p class="participant-meta">セット: {{ data.set_name }} / 実験日時: {{ data.created_at.split('T')[0] }} {{ data.created_at.split('T')[1].split('.')[0] }}</p>
+                </div>
+                <div class="participant-controls">
+                    <a href="{{ url_for('download_csv', participant_id=participant_id) }}" class="button-csv">CSV</a>
+                    <form action="{{ url_for('delete_participant', participant_id=participant_id) }}" method="post" style="display: inline;">
+                        <button type="submit" class="button-danger" onclick="return confirm('本当にこの実験データを削除しますか？');">削除</button>
+                    </form>
+                </div>
+            </div>
+            <div class="table-wrapper">
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Trial</th>
+                        <th>Thinking (sec)</th>
+                        <th>Speaking (sec)</th>
+                        <th>Total Duration (sec)</th>
+                        <th>Stimulus Text</th>
+                        <th>Start Time</th>
+                        <th>Voice Time</th>
+                        <th>Finish Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for trial in data.trials %}
+                    <tr>
+                        <td>{{ trial.trial_index }}</td>
+                        <td>{{ trial.duration_thinking_sec is not none and "%.3f"|format(trial.duration_thinking_sec) or '-' }}</td>
+                        <td>{{ trial.duration_speaking_sec is not none and "%.3f"|format(trial.duration_speaking_sec) or '-' }}</td>
+                        <td>{{ "%.3f"|format(trial.duration_total_sec) }}</td>
+                        <td>{{ trial.text_en }}</td>
+                        <td>{{ trial.t1_started_at.split('.')[0] }}</td>
+                        <td>{{ trial.t2_first_voice_at and trial.t2_first_voice_at.split('.')[0] or '-' }}</td>
+                        <td>{{ trial.t3_finished_at.split('.')[0] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8">No trials recorded for this participant.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </div>
+        {% else %}
+        <p>まだ実験データがありません。</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

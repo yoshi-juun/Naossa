@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理者 - 問題セット作成</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header-admin">
+            <a href="{{ url_for('admin_dashboard') }}" class="button-small">＜ 管理者メニュー</a>
+        </div>
+        <h1>問題セット作成</h1>
+        <p>任意の問題IDをカンマ区切りで入力し、出題順序を決めてください（例: <code>3,1,5</code>）。</p>
+        {% if error %}
+            <div class="alert-error">{{ error }}</div>
+        {% endif %}
+        <form method="post" class="admin-form">
+            <label for="set_name">セット名</label>
+            <input type="text" id="set_name" name="set_name" placeholder="例: セットA" required>
+
+            <label for="description">説明（任意）</label>
+            <textarea id="description" name="description" rows="2" placeholder="セットの目的や対象など"></textarea>
+
+            <label for="stimulus_sequence">問題IDの順序</label>
+            <textarea id="stimulus_sequence" name="stimulus_sequence" rows="2" placeholder="1,2,3" required></textarea>
+
+            <button type="submit">セットを作成</button>
+        </form>
+
+        <h2>利用可能な問題</h2>
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>英文</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for stimulus in stimuli %}
+                <tr>
+                    <td>{{ stimulus.id }}</td>
+                    <td>{{ stimulus.text_en }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="2">まだ問題が登録されていません。</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h2>登録済みセット</h2>
+        <div class="stimulus-set-list">
+            {% for ss in stimulus_sets %}
+                <div class="stimulus-set-card">
+                    <div class="stimulus-set-card__header">
+                        <strong>{{ ss.name }}</strong>
+                        <span>{{ ss.item_count }}問 / {{ ss.created_at.split('T')[0] }}</span>
+                    </div>
+                    {% if ss.description %}
+                        <p class="stimulus-set-card__desc">{{ ss.description }}</p>
+                    {% endif %}
+                    <ol>
+                        {% for item in items_by_set.get(ss.id, []) %}
+                            <li>{{ item.text_en }}</li>
+                        {% else %}
+                            <li>まだ問題が追加されていません。</li>
+                        {% endfor %}
+                    </ol>
+                </div>
+            {% else %}
+                <p>セットが登録されていません。</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

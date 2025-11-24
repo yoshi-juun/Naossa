@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英語発話時間計測 - メインメニュー</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container menu-container">
+        <div class="menu-hero">
+            <p class="menu-tagline">反応時間と発話を一元管理</p>
+            <h1>英語発話時間計測ダッシュボード</h1>
+            <p class="menu-description">
+                管理者は問題やセットを柔軟に編集でき、実験者は指定した問題セットで計測を即座に開始できます。
+            </p>
+            <div class="menu-hero-actions">
+                <a href="{{ url_for('register') }}" class="button-primary">問題を開始</a>
+                <a href="{{ url_for('admin_dashboard') }}" class="button-secondary button-inline">管理者画面へ</a>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

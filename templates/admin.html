@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英語発話時間計測 - 管理者メニュー</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container admin-dashboard">
+        <div class="header-admin">
+            <a href="{{ url_for('menu') }}" class="button-small">＜ メインメニュー</a>
+            <a href="{{ url_for('download_all_csv') }}" class="button-csv">全データCSV</a>
+        </div>
+        <h1>管理者メニュー</h1>
+        <p>データ管理と問題作成は以下のショートカットから操作してください。</p>
+
+        <div class="admin-stats">
+            <div class="stat-card">
+                <span class="stat-value">{{ stats.participants }}</span>
+                <span class="stat-label">参加者</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">{{ stats.stimuli }}</span>
+                <span class="stat-label">登録済み問題</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">{{ stats.stimulus_sets }}</span>
+                <span class="stat-label">問題セット</span>
+            </div>
+        </div>
+
+        <div class="admin-nav-grid">
+            <a href="{{ url_for('admin_data') }}" class="admin-nav-card">
+                <h2>データ一覧</h2>
+                <p>参加者ごとの計測結果を参照・削除できます。</p>
+            </a>
+            <a href="{{ url_for('manage_stimuli') }}" class="admin-nav-card">
+                <h2>問題作成</h2>
+                <p>画像パスと英文を登録して問題を追加します。</p>
+            </a>
+            <a href="{{ url_for('manage_stimulus_sets') }}" class="admin-nav-card">
+                <h2>問題セット作成</h2>
+                <p>登録済み問題を任意の順序で束ね、セット名を付けます。</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

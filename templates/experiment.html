@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英語発話時間計測 - 実験</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container experiment-container">
+        <div class="header">
+            <div class="header-left">
+                <span>セット: <strong>{{ stimulus_set_name }}</strong></span>
+                <span>参加者: <strong>{{ participant_name }}</strong></span>
+            </div>
+            <span id="trial-counter">Trial 1 / N</span>
+        </div>
+
+        <div class="status-bar">
+            <span id="mic-status" class="status-pill status-pill--info">マイク権限をリクエストしています...</span>
+            <span id="voice-status" class="status-pill status-pill--warning hidden">発話検知を待機中...</span>
+        </div>
+
+        <div id="stimulus-area" class="stimulus-area hidden">
+            <img id="stimulus-image" src="" alt="Stimulus Image">
+            <p id="stimulus-text"></p>
+        </div>
+
+        <div id="standby-area">
+            <p id="standby-message">
+                マイクを許可し、開始ボタンまたはスペースキーで試行を開始してください。<br>
+                流れ: 開始 → 発話（システムが音声を検知）→ 終了。
+            </p>
+        </div>
+
+        <div class="controls">
+            <button id="control-button">開始</button>
+        </div>
+        
+    </div>
+    <!-- Load JavaScript at the end -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

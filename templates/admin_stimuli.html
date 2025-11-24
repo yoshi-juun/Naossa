@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理者 - 問題作成</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header-admin">
+            <a href="{{ url_for('admin_dashboard') }}" class="button-small">＜ 管理者メニュー</a>
+        </div>
+        <h1>問題作成</h1>
+        <p>画像ファイルをアップロードすると <code>static/images</code> に保存され、パスは自動的にDBへ登録されます。</p>
+        {% if error %}
+            <div class="alert-error">{{ error }}</div>
+        {% endif %}
+        <form method="post" class="admin-form" enctype="multipart/form-data">
+            <label for="image_file">画像ファイル</label>
+            <input type="file" id="image_file" name="image_file" accept=".png,.jpg,.jpeg,.gif,.svg,.webp" required>
+
+            <label for="text_en">英文</label>
+            <textarea id="text_en" name="text_en" rows="3" placeholder="Describe the scene..." required></textarea>
+            
+            <button type="submit">問題を登録</button>
+        </form>
+
+        <h2>登録済みの問題</h2>
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>画像</th>
+                    <th>英文</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for stimulus in stimuli %}
+                <tr>
+                    <td>{{ stimulus.id }}</td>
+                    <td>
+                        <div class="stimulus-thumb">
+                            {% set img_path = stimulus.image_path %}
+                            {% if img_path.startswith('static/') %}
+                                {% set img_path = img_path.split('static/', 1)[1] %}
+                            {% endif %}
+                            <img src="{{ url_for('static', filename=img_path) }}" alt="Stimulus {{ stimulus.id }}">
+                            <small>{{ stimulus.image_path }}</small>
+                        </div>
+                    </td>
+                    <td>{{ stimulus.text_en }}</td>
+                    <td>
+                        <form action="{{ url_for('delete_stimulus', stimulus_id=stimulus.id) }}" method="post" onsubmit="return confirm('この問題を削除しますか？セットからも除外されます。');">
+                            <button type="submit" class="button-danger button-inline">削除</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">まだ問題が登録されていません。</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英語発話時間計測 - 結果</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container container--wide">
+        <h1>計測結果</h1>
+        <div class="header results-header">
+            <div>
+                <p>Participant: <strong>{{ participant.name }}</strong></p>
+                <p>問題セット: <strong>{{ participant.set_name }}</strong></p>
+            </div>
+            <a href="{{ url_for('download_csv', participant_id=participant_id) }}" class="button-csv">CSVダウンロード</a>
+        </div>
+
+        <div class="table-wrapper">
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th>Trial</th>
+                    <th>Thinking (sec)</th>
+                    <th>Speaking (sec)</th>
+                    <th>Total (sec)</th>
+                    <th>Stimulus Text</th>
+                    <th>Image</th>
+                    <th>Start (T1)</th>
+                    <th>Voice (T2)</th>
+                    <th>Finish (T3)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for trial in trials %}
+                <tr>
+                    <td>{{ trial.trial_index }}</td>
+                    <td>{{ trial.duration_thinking_sec is not none and "%.3f"|format(trial.duration_thinking_sec) or '-' }}</td>
+                    <td>{{ trial.duration_speaking_sec is not none and "%.3f"|format(trial.duration_speaking_sec) or '-' }}</td>
+                    <td>{{ "%.3f"|format(trial.duration_total_sec) }}</td>
+                    <td>{{ trial.text_en }}</td>
+                    <td>
+                        {% set image_src = trial.image_path %}
+                        {% if image_src.startswith('static/') %}
+                            {% set image_src = '/' + image_src %}
+                        {% else %}
+                            {% set image_src = url_for('static', filename=image_src) %}
+                        {% endif %}
+                        <img src="{{ image_src }}" alt="Stimulus" class="thumbnail">
+                    </td>
+                    <td>{{ trial.t1_started_at.split('.')[0] }}</td>
+                    <td>{{ trial.t2_first_voice_at and trial.t2_first_voice_at.split('.')[0] or '-' }}</td>
+                    <td>{{ trial.t3_finished_at.split('.')[0] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="9">No trials recorded.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        <div class="footer-nav">
+            <a href="{{ url_for('menu') }}" class="button-secondary button-back">メインメニューに戻る</a>
+        </div>
+    </div>
+</body>
+</html>
