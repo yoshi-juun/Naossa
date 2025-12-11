@@ -195,7 +195,7 @@ button:active {
 }
 
 #stimulus-text {
-    font-size: 1.4em;
+    font-size: clamp(2.5rem, 6vw, 4.2rem);
     font-weight: 500;
     color: #34495e;
 }
@@ -484,12 +484,37 @@ button:active {
 .stimulus-set-card__header {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     font-size: 0.9em;
+}
+
+.stimulus-set-card__meta {
+    display: block;
+    margin-top: 4px;
+    color: #7f8c8d;
+    font-size: 0.95em;
 }
 
 .stimulus-set-card__desc {
     margin: 10px 0;
     color: #7f8c8d;
+}
+
+.stimulus-set-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.button-small.button-danger {
+    background-color: #e74c3c;
+    border-color: #c0392b;
+    color: #fff;
+}
+
+.button-small.button-danger:hover {
+    background-color: #c0392b;
+    border-color: #a93226;
 }
 
 .stimulus-set-grid {

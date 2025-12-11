@@ -298,6 +298,36 @@ def manage_stimulus_sets():
         error=error
     )
 
+@app.route('/admin/stimulus-sets/<int:set_id>/delete', methods=['POST'])
+def delete_stimulus_set(set_id):
+    """Deletes a stimulus set along with related participants, trials, and items."""
+    conn = get_db_connection()
+    try:
+        participant_rows = conn.execute(
+            'SELECT id FROM participants WHERE stimulus_set_id = ?',
+            (set_id,)
+        ).fetchall()
+        participant_ids = [row['id'] for row in participant_rows]
+
+        if participant_ids:
+            placeholders = ','.join('?' for _ in participant_ids)
+            conn.execute(
+                f'DELETE FROM trials WHERE participant_id IN ({placeholders})',
+                participant_ids
+            )
+            conn.execute(
+                f'DELETE FROM participants WHERE id IN ({placeholders})',
+                participant_ids
+            )
+
+        conn.execute('DELETE FROM stimulus_set_items WHERE stimulus_set_id = ?', (set_id,))
+        conn.execute('DELETE FROM stimulus_sets WHERE id = ?', (set_id,))
+        conn.commit()
+    finally:
+        conn.close()
+
+    return redirect(url_for('manage_stimulus_sets'))
+
 @app.route('/start', methods=['POST'])
 def start_experiment():
     """Registers a new participant session and starts the experiment."""

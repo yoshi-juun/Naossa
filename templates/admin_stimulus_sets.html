@@ -56,8 +56,15 @@
             {% for ss in stimulus_sets %}
                 <div class="stimulus-set-card">
                     <div class="stimulus-set-card__header">
-                        <strong>{{ ss.name }}</strong>
-                        <span>{{ ss.item_count }}問 / {{ ss.created_at.split('T')[0] }}</span>
+                        <div>
+                            <strong>{{ ss.name }}</strong>
+                            <span class="stimulus-set-card__meta">{{ ss.item_count }}問 / {{ ss.created_at.split('T')[0] }}</span>
+                        </div>
+                        <div class="stimulus-set-actions">
+                            <form method="post" action="{{ url_for('delete_stimulus_set', set_id=ss.id) }}" onsubmit="return confirm('このセットを削除しますか？');">
+                                <button type="submit" class="button-small button-danger">削除</button>
+                            </form>
+                        </div>
                     </div>
                     {% if ss.description %}
                         <p class="stimulus-set-card__desc">{{ ss.description }}</p>
